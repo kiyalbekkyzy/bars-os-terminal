@@ -1,0 +1,121 @@
+/* style.css — три темы: retro, cyber, granny. Шрифты только системные (без загрузки из сети). */
+
+:root {
+  --bg: #050b06;
+  --fg: #3dff7a;
+  --dim: #1e9e4a;
+  --accent: #b6ffcb;
+  --err: #ff5f56;
+  --ok: #3dff7a;
+  --dir: #7fd8ff;
+  --hidden: #6f8f78;
+  --prompt: #ffd35c;
+  --glow: 0 0 6px rgba(61, 255, 122, 0.55);
+  --font: "Cascadia Mono", "Consolas", "DejaVu Sans Mono", "Menlo", monospace;
+  --size: 16px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: var(--size);
+}
+
+.terminal {
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  padding: 18px 22px 40px;
+  line-height: 1.45;
+  text-shadow: var(--glow);
+  cursor: text;
+}
+
+/* white-space: pre-wrap сохраняет пробелы (echo "a   b") и переносы строк */
+.line { white-space: pre-wrap; word-break: break-word; min-height: 1.45em; }
+
+.err { color: var(--err); }
+.ok { color: var(--ok); }
+.dim { color: var(--dim); }
+.accent { color: var(--accent); }
+.dir { color: var(--dir); font-weight: bold; }
+.hidden { color: var(--hidden); font-style: italic; }
+.prompt { color: var(--prompt); }
+.logo { color: var(--accent); line-height: 1.15; overflow-x: auto; }
+
+.input-line { display: flex; align-items: baseline; gap: 0.6ch; }
+.input-line .prompt { white-space: pre; flex: none; }
+
+.cmd {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: inherit;
+  font: inherit;
+  text-shadow: inherit;
+  caret-color: var(--fg);
+  padding: 0;
+}
+
+/* ---------- retro: зелёный ЭЛТ с полосами развёртки ---------- */
+body.theme-retro::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0.22) 3px);
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- cyber: неон ---------- */
+body.theme-cyber {
+  --bg: #0b0221;
+  --fg: #e0d7ff;
+  --dim: #8a6fd1;
+  --accent: #ff3df2;
+  --err: #ff2a6d;
+  --ok: #05ffa1;
+  --dir: #01e5ff;
+  --hidden: #7a6aa8;
+  --prompt: #ff3df2;
+  --glow: 0 0 8px rgba(255, 61, 242, 0.45);
+  background: radial-gradient(circle at 80% 0%, #2a0a52 0, var(--bg) 60%);
+}
+body.theme-cyber .terminal { border-top: 3px solid #01e5ff; }
+
+/* ---------- granny: терминал бабушки ---------- */
+body.theme-granny {
+  --bg: #f6ecd4;
+  --fg: #4a3426;
+  --dim: #9b7f66;
+  --accent: #8b2f4a;
+  --err: #b0302a;
+  --ok: #3f7a3a;
+  --dir: #2f5f8b;
+  --hidden: #a8927a;
+  --prompt: #8b2f4a;
+  --glow: none;
+  --font: "Courier New", "Courier", "Liberation Mono", monospace; /* печатная машинка: моноширинный, барс не «поплывёт» */
+  --size: 20px;
+}
+body.theme-granny .terminal {
+  border: 10px double #c9a27e;
+  background-image: radial-gradient(#ead9b8 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+@media (max-width: 600px) {
+  :root { --size: 14px; }
+  .terminal { padding: 10px 10px 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.theme-retro::after { display: none; }
+}

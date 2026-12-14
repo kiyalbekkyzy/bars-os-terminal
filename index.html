@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Второй слой защиты от XSS: только свои скрипты и стили, никаких инлайн-скриптов,
+       onerror=…, внешних картинок, форм и сетевых запросов. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>BARS-OS — терминал снежного барса</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-retro">
+  <main id="terminal" class="terminal" aria-label="Терминал BARS-OS">
+    <div id="output" class="output" role="log" aria-live="polite"></div>
+    <div class="input-line">
+      <label id="prompt" class="prompt" for="cmd">user@bars:~$</label>
+      <input id="cmd" class="cmd" type="text" maxlength="4096"
+             autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+             aria-label="Введите команду">
+    </div>
+  </main>
+  <noscript>Для терминала нужен JavaScript.</noscript>
+
+  <!-- Порядок важен: сначала разбор ввода и ФС, потом команды, в конце экран -->
+  <script src="src/parser.js"></script>
+  <script src="src/fs.js"></script>
+  <script src="src/history.js"></script>
+  <script src="src/content.js"></script>
+  <script src="src/commands.js"></script>
+  <script src="src/terminal.js"></script>
+</body>
+</html>
