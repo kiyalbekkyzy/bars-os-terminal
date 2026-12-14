@@ -1,0 +1,10 @@
+{
+  "name": "bars-os-terminal",
+  "version": "1.0.0",
+  "description": "Browser terminal with a virtual file system (course project: Build your own terminal)",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
